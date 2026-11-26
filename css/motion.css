@@ -1,0 +1,61 @@
+/* Motion stays on opacity and transforms to keep the layout stable. */
+.header{animation:header-arrive var(--motion-enter) var(--ease-out) both}
+.stat-card,.quick-panel,.contact-card{transition:transform var(--motion-base) var(--ease-out),box-shadow var(--motion-base),border-color var(--motion-base)}
+.stat-icon,.panel-icon,.brand-icon,.action i,.header-tool i,.close-button i,.quick-call,.photo-button i{transition:transform var(--motion-base) var(--ease-spring)}
+.button{position:relative;isolation:isolate;overflow:hidden;transition:transform var(--motion-base) var(--ease-out),box-shadow var(--motion-base),background-color var(--motion-base)}
+.button-primary::after{content:'';position:absolute;inset:-60% auto -60% -60%;width:30%;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .24),transparent);transform:rotate(24deg);pointer-events:none}
+.button:active:not(:disabled),.action:active,.header-tool:active,.photo-button:active{transform:scale(.95)}
+.search{transition:transform var(--motion-base) var(--ease-out)}
+.search:focus-within{transform:translateY(-1px)}
+.search>i{transition:color var(--motion-base)}
+.search:focus-within>i{color:var(--color-violet-500)}
+.field-error:not([hidden]){animation:error-arrive var(--motion-base) var(--ease-out)}
+.avatar-preview{transition:box-shadow var(--motion-base)}
+.avatar-preview:has(img){animation:photo-arrive var(--motion-enter) var(--ease-out)}
+.checkboxes input{transition:transform var(--motion-fast) var(--ease-spring)}
+.checkboxes input:active{transform:scale(.85)}
+.ambient-blue{animation:ambient-drift 22s ease-in-out infinite alternate}
+.ambient-violet{animation:ambient-drift 26s ease-in-out -9s infinite alternate-reverse}
+.ambient-emerald{animation:ambient-drift 24s ease-in-out -6s infinite alternate}
+.empty-icon{animation:empty-float 5s ease-in-out infinite}
+.contact-modal{opacity:0;transform:translateY(10px) scale(.98);transition:opacity var(--motion-fast) ease,transform var(--motion-base) var(--ease-out),display var(--motion-base) allow-discrete,overlay var(--motion-base) allow-discrete}
+.contact-modal[open]{opacity:1;transform:translateY(0) scale(1)}
+.contact-modal::backdrop{opacity:0;transition:opacity var(--motion-base),display var(--motion-base) allow-discrete,overlay var(--motion-base) allow-discrete}
+.contact-modal[open]::backdrop{opacity:1}
+@starting-style{
+  .contact-modal[open]{opacity:0;transform:translateY(16px) scale(.97)}
+  .contact-modal[open]::backdrop{opacity:0}
+}
+.press-ripple{position:absolute;width:var(--ripple-size);height:var(--ripple-size);left:var(--ripple-x);top:var(--ripple-y);border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(0);animation:press-ripple 550ms var(--ease-out);pointer-events:none;z-index:-1}
+@media(hover:hover) and (pointer:fine){
+  .stat-card:hover,.contact-card:hover{transform:translateY(-4px)}
+  .quick-panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .stat-card:hover .stat-icon,.quick-panel:hover .panel-icon{transform:translateY(-2px) rotate(-5deg) scale(1.04)}
+  .brand:hover .brand-icon{transform:rotate(-7deg)}
+  .button-primary:hover::after{animation:button-sheen 650ms var(--ease-out)}
+  .action:hover{transform:translateY(-2px)}
+  .action-call:hover i{animation:phone-ring 500ms ease-in-out}
+  .action-email:hover i{transform:translateY(-2px) rotate(-8deg)}
+  .action-favorite:hover i{transform:rotate(-12deg) scale(1.13)}
+  .action-emergency:hover i{transform:scale(1.15)}
+  .action-edit:hover i{transform:rotate(-12deg)}
+  .action-delete:hover i{transform:rotate(8deg)}
+  .header-tool:hover i{transform:rotate(-10deg)}
+  #settingsBtn:hover i{transform:rotate(45deg)}
+  .close-button:hover i{transform:rotate(90deg)}
+  .quick-contact:hover .quick-call{transform:scale(1.08)}
+  .photo-button:hover i{transform:rotate(-8deg) scale(1.08)}
+}
+@keyframes header-arrive{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes ambient-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-22px,24px,0) scale(1.08)}}
+@keyframes empty-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes button-sheen{from{left:-60%}to{left:150%}}
+@keyframes phone-ring{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-16deg)}40%,80%{transform:rotate(12deg)}}
+@keyframes press-ripple{0%{opacity:.22;transform:translate(-50%,-50%) scale(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes error-arrive{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes photo-arrive{from{opacity:.6;transform:scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .stat-card:hover,.contact-card:hover,.quick-panel:hover,.search:focus-within,.add-button:hover,.action:hover{transform:none}
+  .press-ripple{display:none}
+}

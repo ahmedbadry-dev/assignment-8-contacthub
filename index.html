@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="description" content="Manage your contacts, favorites and emergency connections with ContactHub.">
+  <title>ContactHub - Smart Contact Manager</title>
+  <script src="js/theme.js"></script>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script defer src="js/vendor/sweetalert2.all.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="ambient-blue"></div><div class="ambient-violet"></div><div class="ambient-emerald"></div></div>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-address-book" aria-hidden="true"></i></div>
+        <div><h1>Contact<span>Hub</span></h1><p>Smart Contact Manager</p></div>
+      </div>
+      <div class="header-actions">
+        <button class="button button-primary add-button" id="addContactBtn"><i class="fa-solid fa-plus" aria-hidden="true"></i><span class="desktop-label">Add Contact</span><span class="mobile-label">Add</span></button>
+        <button type="button" class="header-tool theme-toggle" id="themeToggleBtn" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><i class="fa-solid fa-moon theme-moon" aria-hidden="true"></i><i class="fa-solid fa-sun theme-sun" aria-hidden="true"></i></button>
+        <button class="header-tool" id="notificationsBtn" aria-label="Notifications" title="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i></button>
+        <button class="header-tool" id="settingsBtn" aria-label="Settings" title="Settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+        <img class="profile" src="images/profile.jpg" alt="Profile" width="40" height="40">
+      </div>
+    </div>
+  </header>
+  <main class="container main" id="main-content">
+    <section class="stats" id="quick-stats" aria-label="Contact statistics">
+      <div class="stat-card"><div class="stat-icon gradient-blue"><i class="fa-solid fa-users" aria-hidden="true"></i></div><div><p class="stat-label">Total</p><p class="stat-value" id="totalCount">0</p></div></div>
+      <div class="stat-card"><div class="stat-icon gradient-amber"><i class="fa-solid fa-star" aria-hidden="true"></i></div><div><p class="stat-label">Favorites</p><p class="stat-value" id="favoriteCount">0</p></div></div>
+      <div class="stat-card"><div class="stat-icon gradient-rose"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div><div><p class="stat-label">Emergency</p><p class="stat-value" id="emergencyCount">0</p></div></div>
+    </section>
+    <div class="workspace">
+      <div class="contacts-main">
+        <section class="contacts-header" id="contacts-header">
+          <div class="contacts-heading"><h2>All Contacts</h2><p id="contactsSummary">Manage and organize your 0 contacts</p></div>
+          <div class="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr-only" for="searchInput">Search contacts by name, phone, or email</label><input id="searchInput" type="search" placeholder="Search by name, phone, or email..." autocomplete="off"></div>
+        </section>
+        <section id="contacts-grid" class="contacts-grid" aria-label="Contacts"></section>
+      </div>
+      <aside class="sidebar" aria-label="Quick access contacts">
+        <section class="quick-panel favorites-panel" id="favorites-section">
+          <div class="panel-header"><div class="panel-icon gradient-amber"><i class="fa-solid fa-star" aria-hidden="true"></i></div><div><h2>Favorites</h2><p class="desktop-description">Quick access to starred contacts</p><p class="compact-description">Quick access</p></div></div>
+          <div class="quick-list" id="favoritesList"></div>
+        </section>
+        <section class="quick-panel emergency-panel" id="emergency-contacts">
+          <div class="panel-header"><div class="panel-icon gradient-rose"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div><div><h2>Emergency</h2><p class="desktop-description">Important contacts for urgent calls</p><p class="compact-description">Urgent contacts</p></div></div>
+          <div class="quick-list" id="emergencyList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog class="contact-modal" id="contactModal" aria-labelledby="modalTitle">
+    <div class="modal-header"><h2 id="modalTitle">Add New Contact</h2><button type="button" class="close-button" id="closeModalBtn" aria-label="Close contact form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <form id="contactForm" class="contact-form" novalidate>
+      <div class="photo-field"><div class="avatar-preview" id="avatarPreview"><i class="fa-solid fa-user" aria-hidden="true"></i></div><label class="photo-button" for="avatarInput"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Change Photo</span></label><input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only"><p class="field-error" id="avatarError" hidden></p></div>
+      <div class="field"><label for="contactName">Full Name <span>*</span></label><input type="text" id="contactName" name="name" placeholder="Enter full name" autocomplete="name" maxlength="50" required aria-describedby="contactNameError"><p class="field-error" id="contactNameError" hidden></p></div>
+      <div class="field"><label for="contactPhone">Phone Number <span>*</span></label><input type="tel" id="contactPhone" name="phone" placeholder="e.g., 01012345678" autocomplete="tel" maxlength="24" required aria-describedby="contactPhoneError"><p class="field-error" id="contactPhoneError" hidden></p></div>
+      <div class="field"><label for="contactEmail">Email Address</label><input type="email" id="contactEmail" name="email" placeholder="name@example.com" autocomplete="email" maxlength="254" aria-describedby="contactEmailError"><p class="field-error" id="contactEmailError" hidden></p></div>
+      <div class="field"><label for="contactAddress">Address</label><input type="text" id="contactAddress" name="address" placeholder="Enter address" autocomplete="street-address" maxlength="250"></div>
+      <div class="field"><label for="contactGroup">Group</label><div class="select-wrap"><select id="contactGroup" name="group"><option value="">Select a group</option><option value="family">Family</option><option value="friends">Friends</option><option value="work">Work</option><option value="school">School</option><option value="other">Other</option></select></div></div>
+      <div class="field"><label for="contactNotes">Notes</label><textarea id="contactNotes" name="notes" rows="2" placeholder="Add notes about this contact" maxlength="1000"></textarea></div>
+      <div class="checkboxes"><label><input type="checkbox" id="contactFavorite"><span><i class="fa-solid fa-star favorite-color" aria-hidden="true"></i>Favorite</span></label><label><input type="checkbox" id="contactEmergency"><span><i class="fa-solid fa-heart-pulse emergency-color" aria-hidden="true"></i>Emergency</span></label></div>
+      <div class="form-actions"><button type="button" class="button button-secondary" id="cancelModalBtn">Cancel</button><button type="submit" class="button button-primary" id="saveContactBtn"><i class="fa-solid fa-check" aria-hidden="true"></i>Save Contact</button></div>
+    </form>
+  </dialog>
+  <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+  <noscript><p class="noscript">Please enable JavaScript to manage your contacts.</p></noscript>
+</body>
+</html>
